@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Skill Distance Cross-Training Framework for U.S. Manufacturing"
+abstract: "An interactive tool that measures skill gaps between manufacturing occupations from O*NET Skills and Abilities ratings, grounded in the Cattell-Horn-Carroll model, to support cross-training, redeployment and succession decisions."
+authors:
+  - family-names: Kim
+    given-names: Yechan
+    alias: Sean Kim
+repository-code: "https://github.com/yechansota/Skill-Distance-Explorer"
+url: "https://yechansota.github.io/Skill-Distance-Explorer/"
+license: MIT
+keywords:
+  - skill distance
+  - cross-training
+  - redeployment
+  - manufacturing
+  - O*NET
