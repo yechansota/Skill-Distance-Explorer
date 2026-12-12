@@ -318,6 +318,12 @@ This finding does not invalidate CTI — it clarifies its proper scope. **CTI me
 
 ![CTI Validation](fig_cti_validation.png)
 
+## Data Attribution
+
+This repository includes `Abilities.xlsx` and `Skills.xlsx` from the [O\*NET Database](https://www.onetcenter.org/database.html) by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. Yechan (Sean) Kim has modified all or some of this information: the ability and skill ratings are combined into weighted occupational distance scores in `skill_distance_final.py` and the interactive tool (`index.html`). USDOL/ETA has not approved, endorsed, or tested these modifications.
+
+The MIT license in this repository covers the code only; the O\*NET data remain under CC BY 4.0.
+
 ## Repository
 
 ```
