@@ -2,7 +2,7 @@
 Skill Distance-Based Cross-Training Framework for U.S. Manufacturing
 =====================================================================
 Quantifies cross-training viability between manufacturing occupations using
-O*NET's 87-dimensional skill vectors (52 Abilities + 35 Skills) with weighted
+O*NET's 86-dimensional skill vectors (51 Abilities + 35 Skills) with weighted
 Euclidean distance informed by cognitive aging literature (CHC model).
 
 Extends Project 1: Energy Belt Workforce Aging — 5-Layer Risk Framework
@@ -494,7 +494,7 @@ def fig1_cti(df_all,gf,gc,cti,titles):
         fontsize=13)
     ax.set_ylabel('Gf (Fluid Intelligence) Demand Score',fontsize=14)
     ax.set_title('Cognitive Profile Map — Which Knowledge Loss is Most Critical?\n'
-        f'{len(socs)} Manufacturing Occupations | O*NET 87-Dimension Analysis\n'
+        f'{len(socs)} Manufacturing Occupations | O*NET 86-Dimension Analysis\n'
         'Project 1 Layer 4: Knowledge Vacuum — Gc-dependent jobs are knowledge transfer priority #1',
         fontsize=16,fontweight='bold')
     ax.grid(True,alpha=0.12)
@@ -589,11 +589,6 @@ body{{font-family:-apple-system,Arial,sans-serif;background:#F9F6E5}}
 .modal p,.modal li{{font-size:13px;color:#555;line-height:1.7}}
 .modal ul{{padding-left:20px}}
 .modal li{{margin-bottom:4px}}
-.lang-toggle{{display:inline-flex;gap:4px;margin-bottom:16px}}
-.lang-btn{{padding:6px 16px;border-radius:20px;border:1px solid #ddd;background:#f5f5f5;cursor:pointer;font-size:12px;font-weight:600;transition:all 0.15s}}
-.lang-btn.active{{background:#003057;color:#fff;border-color:#003057}}
-.lang-section{{display:none}}
-.lang-section.show{{display:block}}
 .wrap{{display:flex;height:calc(100vh - 110px)}}
 .side{{width:400px;background:#fff;border-right:1px solid #ddd;display:flex;flex-direction:column}}
 .search-area{{padding:16px;border-bottom:1px solid #eee}}
@@ -653,18 +648,14 @@ canvas{{width:100%;height:100%}}
 </style></head><body>
 <div class="hdr">
 <div class="hdr-left"><h1>Skill Distance Explorer</h1>
-<p>Energy Belt Manufacturing (GA·TN·SC·NC·AL) | O*NET 87-D Weighted Skill Vectors | {n} Occupations</p></div>
-<button class="help-btn" onclick="document.getElementById('helpModal').classList.add('show')" title="Help / 도움말">?</button>
+<p>Energy Belt Manufacturing (GA·TN·SC·NC·AL) | O*NET 86-D Weighted Skill Vectors | {n} Occupations</p></div>
+<button class="help-btn" onclick="document.getElementById('helpModal').classList.add('show')" title="Help">?</button>
 </div>
 
 <div class="modal-overlay" id="helpModal" onclick="if(event.target===this)this.classList.remove('show')">
 <div class="modal">
-<h2>How to Use / 사용법 <button class="modal-close" onclick="document.getElementById('helpModal').classList.remove('show')">&times;</button></h2>
-<div class="lang-toggle">
-<button class="lang-btn active" onclick="toggleLang('en',this)">English</button>
-<button class="lang-btn" onclick="toggleLang('kr',this)">한국어</button>
-</div>
-<div class="lang-section show" id="lang-en">
+<h2>How to Use <button class="modal-close" onclick="document.getElementById('helpModal').classList.remove('show')">&times;</button></h2>
+<div>
 <h3>Filter by Category</h3>
 <p>Click any category in the legend (upper right) to <strong>hide</strong> that group from the chart and sidebar. Click again to show it. Click <strong>"Show All"</strong> to reset. This lets you focus on specific occupation groups (e.g. show only Shop Floor + Maintenance to explore internal rotation options).</p>
 <h3>Search</h3>
@@ -689,60 +680,21 @@ canvas{{width:100%;height:100%}}
 <h3>Key Metrics</h3>
 <ul>
 <li><strong>CTI</strong> (Cognitive Tilt Index): Measures whether a job relies more on experience (Gc, positive) or adaptability (Gf, negative).<br>
-<em>Example: Production Planners CTI = +0.30 (heavily experience-dependent) vs CNC Operators CTI = -0.15 (adaptability-driven)</em></li>
+<em>Example: Production, Planning, and Expediting Clerks CTI = +0.31 (more experience-dependent) vs CNC Tool Operators CTI = +0.11 (closer to balanced)</em></li>
 <li><strong>Degree</strong>: How many other jobs are within cross-training range. Higher = more career mobility options.<br>
-<em>Example: Machinists (Degree 0.59) are a "career hub" with many viable transitions, while Semiconductor Technicians (Degree 0.12) are highly specialized with fewer options.</em></li>
-<li><strong>Distance</strong>: The 87-dimensional weighted Euclidean distance between two occupations. Lower = easier transition.<br>
-<em>Example: Welder &rarr; Machinist (d=5.2, green) is highly feasible. Welder &rarr; Software Developer (d=14.8, red) requires major retraining.</em></li>
+<em>Example: Machinists (Degree 0.54) are a "career hub" with many close occupations, while Software Developers (Degree 0.06) have few close occupations in this manufacturing set.</em></li>
+<li><strong>Distance</strong>: The 86-dimensional weighted Euclidean distance between two occupations. Lower = easier transition.<br>
+<em>Example: Welding Machine Operator &rarr; Machinist (d=7.50) is close. Welder &rarr; Software Developer (d=16.71) is far.</em></li>
 </ul>
 <h3>Distance Interpretation</h3>
 <ul>
-<li><strong>Below 6</strong>: Highly feasible — minimal additional training needed (weeks)</li>
-<li><strong>6 &ndash; 10</strong>: Moderate — structured cross-training program required (months)</li>
-<li><strong>Above 10</strong>: Significant investment — formal education or apprenticeship likely needed</li>
+<li><strong>Below 10</strong>: Close &mdash; observed job moves are most common (CPS 2020&ndash;2026: on average 0.73 moves per 1,000 workers in the origin job)</li>
+<li><strong>10 &ndash; 12</strong>: Moderate &mdash; moves are less common (0.29 per 1,000)</li>
+<li><strong>Above 12</strong>: Far &mdash; moves are rare (0.15 per 1,000)</li>
+<li>Bands describe how often workers actually make these moves, not how long training takes.</li>
 </ul>
 <h3>Why Some Office Roles Appear Close to Each Other</h3>
 <p>Specialist roles like HR, Logistics, and Compliance may appear close together. O*NET measures <em>cognitive abilities</em> (reasoning, communication, decision-making), not domain knowledge. Roles that share similar ability profiles appear nearby even if their daily work differs. This actually validates cross-functional training programs common in manufacturing.</p>
-</div>
-<div class="lang-section" id="lang-kr">
-<h3>카테고리 필터</h3>
-<p>우측 상단 범례에서 카테고리를 <strong>클릭</strong>하면 해당 그룹이 차트와 사이드바에서 숨겨집니다. 다시 클릭하면 표시됩니다. <strong>"Show All"</strong>을 클릭하면 초기화됩니다. 특정 직무군만 보고 싶을 때 사용하세요 (예: Shop Floor + Maintenance만 표시하여 내부 로테이션 옵션 탐색).</p>
-<h3>검색</h3>
-<p>검색창에 직업명, SOC 코드, 또는 카테고리를 입력하세요 (예: "Welder", "51-4121", "Maintenance"). 목록과 차트가 실시간으로 필터링됩니다.</p>
-<h3>직무 탐색</h3>
-<p>사이드바에서 직업 카드를 클릭하세요. 차트에서 해당 직무와 가장 가까운 교차훈련 대상이 하이라이트되고, 나머지는 흐려집니다.</p>
-<h3>교차훈련 대상</h3>
-<ul>
-<li>기본적으로 상위 5개가 거리 바와 함께 표시됩니다</li>
-<li><strong>"Show 10 more"</strong>를 클릭하면 15개까지 확장됩니다</li>
-<li><strong>"Show all"</strong>을 클릭하면 20개 전체를 볼 수 있습니다</li>
-<li><strong>대상 항목을 클릭</strong>하면 차트에 두 직무 간 거리를 비교하는 연결선이 표시됩니다</li>
-<li><strong>초록 바</strong> = 짧은 거리 (전환 용이)</li>
-<li><strong>빨간 바</strong> = 긴 거리 (전환 어려움)</li>
-</ul>
-<h3>차트 읽기</h3>
-<ul>
-<li><strong>노드 크기</strong> = 연결 중심성 (클수록 교차훈련 옵션이 많은 커리어 허브)</li>
-<li><strong>가까운 노드</strong> = 스킬 유사성이 높아 교차훈련이 효과적</li>
-<li>PC1 축: 왼쪽(신체적/심리운동) vs 오른쪽(인지적/사회적)</li>
-</ul>
-<h3>핵심 지표</h3>
-<ul>
-<li><strong>CTI</strong> (인지적 틸트 인덱스): 직무가 경험(Gc, 양수)에 의존하는지 적응력(Gf, 음수)에 의존하는지 측정합니다.<br>
-<em>예시: 생산 계획 담당자 CTI = +0.30 (경험 의존도 높음) vs CNC 오퍼레이터 CTI = -0.15 (적응력 중심)</em></li>
-<li><strong>Degree</strong>: 교차훈련 범위 내의 직무 수. 높을수록 커리어 이동 옵션이 많습니다.<br>
-<em>예시: 기계공(Degree 0.59)은 다양한 전환이 가능한 "커리어 허브"이고, 반도체 기술자(Degree 0.12)는 전문화되어 옵션이 적습니다.</em></li>
-<li><strong>Distance</strong>: 두 직무 간의 87차원 가중 유클리디안 거리. 낮을수록 전환이 쉽습니다.<br>
-<em>예시: 용접공 &rarr; 기계공 (d=5.2, 녹색) 매우 실현 가능. 용접공 &rarr; 소프트웨어 개발자 (d=14.8, 빨강) 대규모 재교육 필요.</em></li>
-</ul>
-<h3>거리 해석 기준</h3>
-<ul>
-<li><strong>6 미만</strong>: 매우 실현 가능 — 최소한의 추가 훈련 (주 단위)</li>
-<li><strong>6 &ndash; 10</strong>: 보통 — 체계적 교차훈련 프로그램 필요 (월 단위)</li>
-<li><strong>10 초과</strong>: 상당한 투자 — 정규 교육 또는 도제 과정 필요</li>
-</ul>
-<h3>사무직이 가까이 모이는 이유</h3>
-<p>HR, 물류, 컴플라이언스 같은 전문직이 서로 가깝게 나타날 수 있습니다. O*NET은 도메인 지식이 아닌 <em>인지적 능력</em>(추론, 커뮤니케이션, 의사결정)을 측정하기 때문입니다. 유사한 능력 프로필을 가진 직무는 도메인이 달라도 가까이 위치합니다. 이는 제조업에서 교차 기능 훈련 프로그램이 효과적인 이유를 실제로 검증합니다.</p>
 </div>
 </div>
 </div>
@@ -791,12 +743,6 @@ PC1 ({ev1}%): Physical ↔ Cognitive<br>PC2 ({ev2}%)</div></div>
 </div>
 </div>
 <script>
-function toggleLang(lang,btn){{
-document.querySelectorAll('.lang-btn').forEach(function(b){{b.classList.remove('active')}});
-btn.classList.add('active');
-document.querySelectorAll('.lang-section').forEach(function(s){{s.classList.remove('show')}});
-document.getElementById('lang-'+lang).classList.add('show');
-}}
 function switchTab(tab){{
 var sBtn=document.getElementById('tabSearch'),jBtn=document.getElementById('tabJD');
 var sMode=document.getElementById('searchMode'),jMode=document.getElementById('jdMode');
@@ -949,7 +895,7 @@ function nnHtml(items,show){{
 return items.slice(0,show).map(function(t,i){{
 var pct=Math.min(t.d/maxDist*100,100);
 var isActive=tgt===t.s?'tgt-act':'';
-var dimmed=t.d>=10&&!isActive;
+var dimmed=t.d>=12&&!isActive;
 var rowStyle=dimmed?'opacity:0.4;':'';
 var nameColor=dimmed?'color:#999':'';
 var socColor=dimmed?'color:#ccc':'';
@@ -998,10 +944,10 @@ tgt=tgt===s?null:s;
 var sn=sel?N.find(function(n){{return n.s===sel}}):null;
 var tn=tgt?N.find(function(n){{return n.s===tgt}}):null;
 if(sn&&tn){{
-var distCol=d<6?'#2E7D32':(d<10?'#B3A369':'#B03A2E');
-var costCol=d<6?'#2E7D32':(d<10?'#B3A369':'#B03A2E');
-var costLbl=d<6?'Low — weeks of OJT':(d<10?'Moderate — months of structured training':'High — formal education / apprenticeship');
-var costIcon=d<6?'&#9679;':(d<10?'&#9679; &#9679;':'&#9679; &#9679; &#9679;');
+var distCol=d<10?'#2E7D32':(d<12?'#B3A369':'#B03A2E');
+var costCol=d<10?'#2E7D32':(d<12?'#B3A369':'#B03A2E');
+var costLbl=d<10?'Close — moves most common':(d<12?'Moderate — moves less common':'Far — moves rare');
+var costIcon=d<10?'&#9679;':(d<12?'&#9679; &#9679;':'&#9679; &#9679; &#9679;');
 document.getElementById('ib').innerHTML='<div class="ibar-left"><div style="font-size:15px;font-weight:700;color:#003057;margin-bottom:6px">'+sn.t+' &rarr; '+tn.t+'</div><div style="display:flex;gap:24px;align-items:baseline;flex-wrap:wrap"><div><span style="font-size:10px;color:#999;font-weight:600">SKILL DISTANCE</span><div style="font-size:22px;font-weight:800;color:'+distCol+'">'+d+'</div></div><div><span style="font-size:10px;color:#999;font-weight:600">RETRAINING COST</span><div style="font-size:14px;font-weight:700;color:'+costCol+'">'+costIcon+' '+costLbl+'</div></div></div></div><div>'+skillTags(tn)+'</div>';
 }}else if(sn){{
 document.getElementById('ib').innerHTML='<div class="ibar-left"><div style="font-size:14px;font-weight:700;color:#003057">'+sn.t+' ('+sel+')</div><div style="font-size:12px;color:#555">Click a target to compare distance</div></div><div>'+skillTags(sn)+'</div>';

@@ -6,17 +6,17 @@
 
 [Try the live tool here](https://yechansota.github.io/Skill-Distance-Explorer/)
 
-Following the project 1 analysis of workforce aging, identifying the problem is only the first step. This second project addresses the practical solution: what actions should we take? How can we practically resolve the aging workforce crisis in the manufacturing sector? Manufacturing is the backbone of the economy, accounting for roughly a quarter of South Korea's GDP (manufacturing value added was about 24% of GDP in 2023, per the [World Bank World Development Indicators, NV.IND.MANF.ZS](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NV.IND.MANF.ZS)), and is deeply intertwined with the U.S. industrial characteristic. For the long-term sustainability of these operations, it is critical to implement highly efficient, cross-functional training driven by rational decision-making. In many manufacturing plants, vital decisions regarding staff training and job rotations often rely on the personal intuition of senior managers. While experience is valuable, it lacks the consistency needed for large-scale planning.
+Following the project 1 analysis of workforce aging, identifying the problem is only the first step. This second project addresses the practical solution: what actions should we take? How can we practically resolve the aging workforce crisis in the manufacturing sector? Manufacturing is the backbone of the economy: in South Korea, manufacturing value added was about 24% of GDP in 2023 (per the [World Bank World Development Indicators, NV.IND.MANF.ZS](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NV.IND.MANF.ZS)), and the sector is deeply intertwined with the U.S. industrial characteristic. For the long-term sustainability of these operations, it is critical to implement highly efficient, cross-functional training driven by rational decision-making. In many manufacturing plants, vital decisions regarding staff training and job rotations often rely on the personal intuition of senior managers. While experience is valuable, it lacks the consistency needed for large-scale planning.
 
 To solve this, I developed a data-driven framework that measures "skill gaps" between roles. This tool provides objective evidence for flexible staff transfers, targeted learning and development, and succession planning. The core idea is simple. While younger workers may learn new technologies faster, experienced employees possess irreplaceable institutional knowledge and judgment. This project isn't about replacement; it's about strategic placement. By moving veterans into roles where their wisdom is most effective, companies can maintain a competitive edge even as physical demands or technical tools evolve.
 
 ![CTI Profile Map](fig1_cti_map.png)
 ## The Theoretical Foundation: CHC Theory
 
-The distance calculations in this tool are grounded in the **Cattell-Horn-Carroll (CHC) model** of human intelligence, the most widely validated framework in psychometric research ([Schneider & McGrew, 2018](https://www.guilford.com/books/Contemporary-Intellectual-Assessment/Flanagan-McDonough/9781462535781/contents)). CHC theory distinguishes between two broad categories of cognitive ability:
+The distance calculations in this tool are grounded in the **Cattell-Horn-Carroll (CHC) model** of human intelligence, a widely used framework in psychometric research ([Schneider & McGrew, 2018](https://www.guilford.com/books/Contemporary-Intellectual-Assessment/Flanagan-McDonough/9781462535781/contents)). CHC theory distinguishes between two broad categories of cognitive ability:
 
-* **Fluid Intelligence (Gf):** The ability to reason with novel information, recognize patterns, and adapt to new situations. In manufacturing, this is vital for troubleshooting unfamiliar failure modes or learning new CNC programs. **Gf typically peaks in early adulthood and gradually declines with age.**
-* **Crystallized Intelligence (Gc):** Accumulated knowledge, procedural expertise, and judgment built through years of experience. This allows a veteran mechanic to diagnose a failure just by sound. **Gc is preserved—and often grows—throughout a worker's career.**
+* **Fluid Intelligence (Gf):** The ability to reason with novel information, recognize patterns, and adapt to new situations. In manufacturing, this is vital for troubleshooting unfamiliar failure modes or learning new CNC programs. **On average, Gf declines from early to middle adulthood** ([Horn & Cattell, 1967](https://www.scilit.com/publications/c938bf3a2116ee1829976c78bc2cdef7); [McArdle & Hofer, 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4523296)).
+* **Crystallized Intelligence (Gc):** Accumulated knowledge, procedural expertise, and judgment built through years of experience. This allows a veteran mechanic to diagnose a failure just by sound. **Gc is relatively maintained and can grow over much of the life span** (same sources).
 
 ### The Cognitive Tilt Index (CTI)
 
@@ -26,29 +26,29 @@ The **Cognitive Tilt Index (CTI)** is a metric I utilized for this project that 
 CTI = (Gc_mean - Gf_mean) / (Gc_mean + Gf_mean)
 ```
 
-A **+** CTI means the job relies more heavily on crystallized **intelligence — experience, institutional knowledge, accumulated judgment**. These are the roles where losing a senior worker is most damaging, because what they carry in their heads cannot be easily taught in a training program. A **-** CTI means the job relies more on fluid **intelligence — adaptability, quick learning, pattern recognition**. These are roles where younger workers may actually ramp up faster, but where the aging workforce faces the steepest performance risks.
+A higher CTI means the job relies more heavily on crystallized **intelligence — experience, institutional knowledge, accumulated judgment**. These are the roles where losing a senior worker is most damaging, because what they carry in their heads cannot be easily taught in a training program. A lower CTI means the job relies more on fluid **intelligence — adaptability, quick learning, pattern recognition**. These are roles where younger workers may actually ramp up faster, but where the aging workforce faces the steepest performance risks.
 
-This distinction matters for workforce planning. When you know that a role has a CTI of +0.30 (heavily experience-dependent), you plan succession years in advance. When a role has a CTI of -0.15 (adaptability-driven), you can cross-train a capable worker in weeks rather than months.
+In this data, all 150 occupations have a positive CTI, from +0.04 (Welders, Cutters, Solderers, and Brazers) to +0.33 (Human Resources Specialists), because the Gc composites are higher than the Gf composites in every occupation. CTI is therefore best read as a ranking: Production, Planning, and Expediting Clerks (+0.31) lean more on experience than CNC Tool Operators (+0.11). CTI says nothing about how long training takes.
 
 ### How CTI Works: The Normalized Difference Index
 
-CTI is a novel metric — no prior study has applied this specific formulation to occupational data. However, the mathematical structure `(A - B) / (A + B)` is a **normalized difference index** that is one of the most widely validated functional forms in quantitative science such as NDVI and NPS.
+I am not aware of prior work that applies this exact formulation to occupational data. The mathematical structure `(A - B) / (A + B)` is a **normalized difference index**, the same form as the Normalized Difference Vegetation Index (NDVI) used in remote sensing ([Rouse et al., 1974](https://en.wikipedia.org/wiki/Normalized_difference_vegetation_index)).
 
-This structure has 3 mathematical properties that make it well-suited for the CTI use case. First, the output is **bounded between -1 and +1**, which makes every occupation directly comparable regardless of its absolute score levels. Second, it is **scale-invariant** — a high-demand job (Gc=25, Gf=20) and a low-demand job (Gc=12.5, Gf=10) both yield the same CTI of +0.11, correctly reflecting that both lean toward Gc in the same proportion. Third, it is **symmetric around zero**, providing a natural decision boundary: positive = experience-dependent, negative = adaptability-dependent, zero = balanced.
+This structure has 3 mathematical properties that make it well-suited for the CTI use case. First, the output is **bounded between -1 and +1**, which makes every occupation directly comparable regardless of its absolute score levels. Second, it is **scale-invariant** — a high-demand job (Gc=25, Gf=20) and a low-demand job (Gc=12.5, Gf=10) both yield the same CTI of +0.11, correctly reflecting that both lean toward Gc in the same proportion. Third, it is **symmetric around zero**: positive values lean toward Gc and negative values toward Gf. In this data no occupation is negative, so the comparison is between higher and lower values.
 
 The novelty of CTI is not the formula itself, but its application: **bridging CHC psychometric theory and O\*NET occupational data to quantify cognitive aging vulnerability at the job level**. CHC theory is established; the occupational mapping is the new contribution.
 
 
-## Building the 87-Dimensional Occupational Vector
+## Building the 86-Dimensional Occupational Vector
 
 ### Data Source: O\*NET Importance × Level
 
-Each occupation in O\*NET is rated on 87 dimensions: **52 Abilities** (cognitive, physical, sensory, and psychomotor traits) and **35 Skills** (developed competencies). For every dimension, O\*NET provides two independent ratings from occupational analysts:
+O\*NET rates each occupation on **52 Abilities** (cognitive, physical, sensory, and psychomotor traits) and **35 Skills** (developed competencies). One ability, Dynamic Flexibility, is missing for more than 70% of the 150 occupations and is dropped, so the analysis uses **86 dimensions: 51 Abilities and 35 Skills**. For every dimension, O\*NET provides two independent ratings from occupational analysts:
 
 | Scale | What It Measures | Range | Example |
 |---|---|---|---|
-| **IM (Importance)** | How important is this ability/skill to the job? | 1 (not important) – 5 (extremely important) | Manual Dexterity for a Machinist: IM = 4.2 |
-| **LV (Level)** | What level of this ability/skill is required? | 0 (not required) – 7 (highest level) | Manual Dexterity for a Machinist: LV = 5.1 |
+| **IM (Importance)** | How important is this ability/skill to the job? | 1 (not important) – 5 (extremely important) | Manual Dexterity for a Machinist: IM = 3.62 |
+| **LV (Level)** | What level of this ability/skill is required? | 0 (not required) – 7 (highest level) | Manual Dexterity for a Machinist: LV = 3.12 |
 
 Using either scale alone would lose information. A dimension can be "important but low-level" (IM=4, LV=2) or "moderately important but high-level" (IM=3, LV=5) — these are meaningfully different profiles. To capture both aspects in a single value, I compute a **composite score**:
 
@@ -60,40 +60,40 @@ This multiplicative composite means that a dimension only scores high when it is
 
 ### From Scores to Vectors
 
-For each occupation, 87 composite scores are arranged into a single vector. Here is a simplified example for **Machinists (51-4041)**:
+For each occupation, 86 composite scores are arranged into a single vector. Here are actual O\*NET values for **Machinists (51-4041)**:
 
 ```
 Dimension                    IM    LV    C = IM × LV
 ──────────────────────────────────────────────────────
-Manual Dexterity            4.2   5.1     21.42
-Visualization               3.8   4.6     17.48
-Control Precision           4.0   4.3     17.20
-Oral Comprehension          3.1   3.2      9.92
-Written Comprehension       2.8   3.0      8.40
+Manual Dexterity            3.62  3.12    11.29
+Visualization               3.12  3.88    12.11
+Control Precision           3.50  3.75    13.12
+Oral Comprehension          3.12  3.12     9.73
+Written Comprehension       3.00  3.00     9.00
 ...
-Programming                 1.5   1.2      1.80
+Programming                 1.75  1.12     1.96
 ──────────────────────────────────────────────────────
-→ Vector: [21.42, 17.48, 17.20, 9.92, 8.40, ..., 1.80]
-              (87 values total)
+→ Vector: [11.29, 12.11, 13.12, 9.73, 9.00, ..., 1.96]
+              (86 values total; IM and LV shown rounded)
 ```
 
-When this is done for all 150 occupations in the dataset, the result is a **150 × 87 matrix** — 150 points in 87-dimensional space. Occupations that require similar ability and skill profiles will be close together in this space; occupations with fundamentally different profiles will be far apart.
+When this is done for all 150 occupations in the dataset, the result is a **150 × 86 matrix** — 150 points in 86-dimensional space. Occupations that require similar ability and skill profiles will be close together in this space; occupations with fundamentally different profiles will be far apart.
 
 ### Why O\*NET Uses Both Scales
 
-O\*NET's dual-scale design reflects the reality that importance and level are independent constructs. A forklift operator needs Near Vision at a high importance (safety-critical) but moderate level (no fine detail work). A watchmaker needs Near Vision at both high importance and high level. The composite score correctly distinguishes these cases: the forklift operator might score IM=4 × LV=3 = 12, while the watchmaker scores IM=5 × LV=6 = 30.
+O\*NET's dual-scale design reflects the reality that importance and level are independent constructs. A forklift operator needs Near Vision at a high importance (safety-critical) but moderate level (no fine detail work). A watchmaker needs Near Vision at both high importance and high level. The composite score distinguishes these cases: in the hypothetical numbers above, the forklift operator would score IM=4 × LV=3 = 12 and the watchmaker IM=5 × LV=6 = 30. (In the actual O\*NET data, Near Vision for Industrial Truck and Tractor Operators, 53-7051, scores 9.36.)
 
 
 ## Mapping CHC Theory to O\*NET Abilities
 
-Since O\*NET's 52 Abilities are not pre-labeled, I classified them based on CHC research literature ([CHC definitions compiled by McGrew](http://www.iapsych.com/chcdefs.pdf)).
+Since O\*NET's Abilities are not pre-labeled, I classified them using the CHC broad and narrow ability definitions compiled by McGrew (2017) from Schneider & McGrew (2018) ([CHC definitions](http://www.iapsych.com/chcdefs.pdf)).
 
 The mapping follows a core principle:
 > **If the ability requires on-the-spot reasoning with novel stimuli, it is Gf; if it draws on accumulated knowledge and practiced procedures, it is Gc.** This classification allows us to quantify the "cognitive tilt" of an occupation and predict how its performance requirements might interact with an aging workforce.
 
 ### Gf (Fluid Intelligence) — 11 Abilities
 
-These are the abilities that peak in early adulthood and gradually decline with age. They represent a worker's capacity to handle the unexpected — new problems, unfamiliar patterns, situations where experience alone is not enough.
+These abilities stand in for Gf, which on average declines from early to middle adulthood. They represent a worker's capacity to handle the unexpected — new problems, unfamiliar patterns, situations where experience alone is not enough.
 
 | O\*NET Ability | CHC Rationale | Manufacturing Example |
 |---|---|---|
@@ -111,7 +111,7 @@ These are the abilities that peak in early adulthood and gradually decline with 
 
 ### Gc (Crystallized Intelligence) — 6 Abilities
 
-These are the abilities that are preserved — and often continue to grow — throughout a worker's career. They represent the accumulated value of experience: knowing what to say, what to look for, and what order to do things in.
+These abilities stand in for Gc, which on average is relatively maintained and can grow over much of the life span. They represent the accumulated value of experience: knowing what to say, what to look for, and what order to do things in.
 
 | O\*NET Ability | CHC Rationale | Manufacturing Example |
 |---|---|---|
@@ -122,27 +122,27 @@ These are the abilities that are preserved — and often continue to grow — th
 | **Problem Sensitivity** | Recognizing that something is wrong or is about to go wrong — experience-based intuition | A 25-year veteran hears a "different" sound from a motor and calls for shutdown 10 minutes before the bearing seizes |
 | **Information Ordering** | Arranging information or actions in a logical sequence — procedural expertise | A production planner sequences 40 work orders to minimize changeover time, drawing on knowledge of which product transitions require full cleaning |
 
-### Remaining 35 Abilities (Not in Gf/Gc)
+### Remaining 34 Abilities (Not in Gf/Gc)
 
-The other abilities fall into Physical, Sensory, and Psychomotor groups. They are not part of the CTI calculation but are fully included in the 87-dimensional distance calculation with their own weights:
+The other abilities fall into Physical, Sensory, and Psychomotor groups. They are not part of the CTI calculation but are fully included in the 86-dimensional distance calculation with their own weights:
 
 | Group | Count | Examples | Distance Weight |
 |---|---|---|---|
-| **Physical** | 9 | Static Strength, Stamina, Trunk Strength, Explosive Strength | 1.2x — physical demands are hard barriers to transition |
+| **Physical** | 8 | Static Strength, Stamina, Trunk Strength, Explosive Strength | 1.2x — physical demands are hard barriers to transition |
 | **Sensory** | 12 | Near Vision, Depth Perception, Hearing Sensitivity, Color Discrimination | 1.1x — safety-critical, difficult to compensate |
 | **Psychomotor** | 10 | Manual Dexterity, Finger Dexterity, Reaction Time, Rate Control | 1.0x — baseline |
 | **Other Cognitive** | 4 | Selective Attention, Time Sharing, Number Facility, Mathematical Reasoning | 1.0x — baseline |
 
 ### 35 Skills
 
-In addition to the 52 Abilities, O\*NET rates 35 Skills — developed competencies that fall between innate abilities and teachable knowledge. Examples include Operations Monitoring, Equipment Maintenance, Quality Control Analysis, Troubleshooting, Critical Thinking, and Complex Problem Solving. All 35 are included in the distance vector with CHC-aligned weights (see 2D weighting system below).
+In addition to the Abilities, O\*NET rates 35 Skills — developed competencies that fall between innate abilities and teachable knowledge. Examples include Operations Monitoring, Equipment Maintenance, Quality Control Analysis, Troubleshooting, Critical Thinking, and Complex Problem Solving. All 35 are included in the distance vector with CHC-aligned weights (see 2D weighting system below).
 
 
 ## Weighted Distance Calculation
 
 ### Step 1: Standardization (Z-score)
 
-Raw composite scores are not directly comparable across dimensions because they have different natural ranges. "Static Strength" might average 15.2 with a standard deviation of 6.1 across all 150 occupations, while "Written Expression" might average 8.7 with a standard deviation of 4.3. A raw difference of 5.0 in Static Strength means something very different from a raw difference of 5.0 in Written Expression.
+Raw composite scores are not directly comparable across dimensions because they have different natural ranges. "Static Strength" averages 7.4 with a standard deviation of 2.7 across the 150 occupations, while "Written Expression" averages 9.2 with a standard deviation of 4.1. A raw difference of 3.0 in Static Strength means something very different from a raw difference of 3.0 in Written Expression.
 
 To solve this, every dimension is **z-score standardized** across all 150 occupations:
 
@@ -167,10 +167,10 @@ Specific assignments:
 |---|---|---|
 | **1.5x** | Gf Abilities: Inductive Reasoning, Deductive Reasoning, Category Flexibility, Flexibility of Closure, Speed of Closure, Perceptual Speed, Spatial Orientation, Visualization, Memorization, Fluency of Ideas, Originality | 11 |
 | **1.2x** | Gf-like Skills: Critical Thinking, Complex Problem Solving, Active Learning, Learning Strategies | 4 |
-| **1.2x** | Physical Abilities: Static Strength, Explosive Strength, Dynamic Strength, Trunk Strength, Stamina, Extent Flexibility, Dynamic Flexibility, Gross Body Coordination, Gross Body Equilibrium | 9 |
+| **1.2x** | Physical Abilities: Static Strength, Explosive Strength, Dynamic Strength, Trunk Strength, Stamina, Extent Flexibility, Gross Body Coordination, Gross Body Equilibrium (Dynamic Flexibility is dropped for missing data) | 8 |
 | **1.1x** | Sensory Abilities: Near Vision, Far Vision, Visual Color Discrimination, Night Vision, Peripheral Vision, Depth Perception, Glare Sensitivity, Hearing Sensitivity, Auditory Attention, Sound Localization, Speech Recognition, Speech Clarity | 12 |
 | **1.1x** | Physical-aligned Skills: Equipment Maintenance, Repairing, Installation | 3 |
-| **1.0x** | All other Abilities and Skills (Psychomotor, Other Cognitive, neutral Skills) | 41 |
+| **1.0x** | All other Abilities and Skills (Psychomotor, Other Cognitive, neutral Skills) | 33 |
 | **0.9x** | Gc-like Skills: Reading Comprehension, Speaking, Writing, Active Listening, Instructing, Social Perceptiveness, Negotiation, Persuasion, Service Orientation | 9 |
 | **0.8x** | Gc Abilities: Oral Comprehension, Written Comprehension, Oral Expression, Written Expression, Problem Sensitivity, Information Ordering | 6 |
 
@@ -180,7 +180,7 @@ The weighted Euclidean distance between occupation A and occupation B is:
 distance(A, B) = √( Σᵢ wᵢ × (Aᵢ - Bᵢ)² )
 
 where:
-  i    = each of the 87 dimensions
+  i    = each of the 86 dimensions
   wᵢ   = weight for dimension i (from 2D table above)
   Aᵢ   = z-score of occupation A on dimension i
   Bᵢ   = z-score of occupation B on dimension i
@@ -188,28 +188,26 @@ where:
 
 ### Step 3: Why the Weights Matter — A Worked Example
 
-Consider the transition from Machinist (51-4041) to Welder (51-4121). Here is a simplified view of how individual dimensions contribute to the total distance:
+Consider the transition from Machinist (51-4041) to Welder, Cutter, Solderer, and Brazer (51-4121). These are the actual z-scores and contributions:
 
 ```
 Dimension              Group    Machinist(z)  Welder(z)  Diff    Weight  Contribution
 ─────────────────────────────────────────────────────────────────────────────────────
-Inductive Reasoning    Gf         +0.8         +0.3      0.5     1.5     0.375
-Visualization          Gf         +0.96        +0.2      0.76    1.5     0.867
-Static Strength        Phys       -0.5         +1.8      2.3     1.2     6.348
-Depth Perception       Sens       +0.3         +0.65     0.35    1.1     0.135
-Oral Comprehension     Gc         +0.1         -0.2      0.3     0.8     0.072
-Manual Dexterity       Psych      +1.25        +0.9      0.35    1.0     0.123
-... (81 more dimensions)
+Glare Sensitivity      Sens       -1.10        +1.47     2.57    1.1     7.269
+Visualization          Gf         +0.96        +0.01     0.95    1.5     1.365
+Manual Dexterity       Psych      +0.67        -0.08     0.75    1.0     0.563
+Depth Perception       Sens       +0.25        +0.65     0.40    1.1     0.172
+Static Strength        Phys       -0.30        +0.07     0.37    1.2     0.164
+Inductive Reasoning    Gf         -0.46        -0.67     0.21    1.5     0.067
+Oral Comprehension     Gc         -0.82        -0.93     0.11    0.8     0.010
+... (79 more dimensions)
 ─────────────────────────────────────────────────────────────────────────────────────
-                                                    Total distance = √(sum of all)
+Sum of all 86 contributions = 88.8          Total distance = √88.8 = 9.42
 ```
 
-Notice the asymmetry:
-- The **Oral Comprehension gap** (Gc, 0.3 difference) contributes only **0.072** to the total because Gc gaps are cheap to close — a few months of on-the-job communication practice.
-- The **Inductive Reasoning gap** (Gf, 0.5 difference) contributes **0.375** — nearly 5x more — because Gf gaps represent fundamental cognitive capacity differences that training cannot easily bridge.
-- The **Static Strength gap** (Physical, 2.3 difference) contributes **6.348** — the largest single contributor — because welding demands significantly more upper-body strength, a hard physical barrier.
+Contribution = Weight × Diff², computed from unrounded z-scores. The five largest contributors are Glare Sensitivity (7.27), Equipment Maintenance (4.87), Coordination (4.78), Explosive Strength (4.24) and Installation (3.68).
 
-This is the core design principle: **the same numerical gap is treated differently depending on how trainable the underlying dimension is.** A 0.5-point gap in a Gf ability is a bigger obstacle than a 0.5-point gap in a Gc ability, and the distance metric reflects this.
+The weights change how much the same gap counts. A gap in a Gf ability counts 1.5 times its squared size, and the same gap in a Gc ability counts 0.8 times, so the Gf gap weighs 1.875 times as much. The weights express a design assumption that Gf and physical gaps are harder to close through training. That assumption has not been checked against training outcomes; a separate test against observed job moves ([Skill-Distance-Mobility-Validation](https://github.com/yechansota/Skill-Distance-Mobility-Validation)) found that the CHC weights predict moves no better than equal weights.
 
 ### Why Knowledge (KN) Is Excluded from the Distance Calculation
 
@@ -217,9 +215,9 @@ This is the core design principle: **the same numerical gap is treated different
 |---|---|---|
 | **Knowledge** | Highest | Classroom instruction, OJT, self-study |
 | **Skills** | Moderate | Repeated practice, structured training programs |
-| **Abilities** | Lowest | Largely innate cognitive/physical traits — slow or impossible to change |
+| **Abilities** | Lowest | Enduring cognitive and physical attributes — slow to change |
 
-Including Knowledge in the distance calculation would **overestimate the true cost of cross-training transitions**. Consider the Machinist → Welder path: their knowledge domains differ substantially (metalworking theory vs. welding metallurgy), but their underlying ability profiles — manual dexterity, spatial visualization, arm-hand steadiness, rate control — are highly similar. In practice, a skilled machinist can learn welding knowledge through a structured OJT program in weeks, precisely because the ability foundation is already there.
+Including Knowledge in the distance calculation would **overestimate the true cost of cross-training transitions**. Consider the Machinist → Welder path: their knowledge domains differ substantially (metalworking theory vs. welding metallurgy), but their underlying ability profiles — manual dexterity, spatial visualization, arm-hand steadiness, rate control — are highly similar. The idea is that domain knowledge can be taught on top of a similar ability base; how long that takes was not measured here.
 
 The design principle is: **the distance should measure how hard it is to bridge the gap, not how different the domains look on paper.** Knowledge gaps are the easiest to close; ability gaps are the hardest.
 
@@ -228,26 +226,28 @@ Knowledge dimensions remain visible in the tool for a different purpose: they he
 
 ## How to Read the Distance Numbers
 
-| Distance | What It Means | Practical Implication |
-|---|---|---|
-| Below 6 | Highly feasible | A structured OJT program of a few weeks is likely sufficient |
-| 6 to 10 | Moderate | Requires a formal cross-training program over several months |
-| Above 10 | Significant gap | Would likely require formal education, apprenticeship, or certification — treat as a new hire, not a transfer |
+Across the 11,175 occupation pairs, distances range from 3.76 to 28.07 (median 12.59). The bands below come from observed job moves in the CPS, 2020–2026 ([Skill-Distance-Mobility-Validation](https://github.com/yechansota/Skill-Distance-Mobility-Validation)):
 
-In the tool, distances above 10 are visually grayed out to help focus attention on actionable transitions.
+| Distance | Share of pairs | Observed moves (per 1,000 workers in the origin job) |
+|---|---|---|
+| Below 10 | 28.4% | 0.73 |
+| 10 to 12 | 16.4% | 0.29 |
+| 12 and above | 55.2% | 0.15 |
+
+The bands describe how often workers actually make these moves, not how long training takes. No training-time data were used. In the tool, distances of 12 and above are grayed out.
 
 
 ## Practical Applications
 
-This tool was built with four specific use cases in mind, all of which I encountered in my own HR work:
+This tool was built with four specific use cases in mind, all drawn from my own HR work:
 
-**Internal Transfers and Lateral Moves.** When an employee wants to move to a different role, or when a position opens up and you need to identify internal candidates, the tool shows which current roles have the shortest skill distance to the target. Instead of guessing, you can show the hiring manager that a Welding Machine Operator (51-4122) is only 4.8 distance units from a Machinist (51-4041), while a Material Handler (53-7062) is 11.3 units away. The data changes the conversation.
+**Internal Transfers and Lateral Moves.** When an employee wants to move to a different role, or when a position opens up and you need to identify internal candidates, the tool shows which current roles have the shortest skill distance to the target. Instead of guessing, you can show the hiring manager that a Welding, Soldering, and Brazing Machine Operator (51-4122) is 7.50 distance units from a Machinist (51-4041), while a Laborer and Freight, Stock, and Material Mover (53-7062) is 9.99 units away. The data changes the conversation.
 
-**L&D and Cross-Training Program Design.** When designing a cross-training curriculum, the tool helps prioritize which transitions to invest in. A plant that needs backup CNC operators should focus its training budget on machinists and tool grinders (distance under 5), not on assemblers (distance over 9).
+**L&D and Cross-Training Program Design.** When designing a cross-training curriculum, the tool helps prioritize which transitions to invest in. For backup CNC Tool Operators (51-9161), Machinists are 8.16 units away and Tool Grinders, Filers, and Sharpeners 9.84, while Team Assemblers are 13.14.
 
 **Succession Planning.** When a senior Tool & Die Maker (51-4111) with 28 years of experience is two years from retirement, the tool identifies which other skilled trades workers could most feasibly absorb their knowledge. The CTI score tells you how experience-dependent the role is, and the distance score tells you who is closest.
 
-**Aging Workforce Retention.** For experienced workers whose physical capabilities are declining but whose knowledge is invaluable, the tool identifies lower-physical-demand roles within short cognitive distance. A veteran welder with a shoulder injury might transition to a Quality Inspector (51-9061) at a distance of 6.2, preserving their metallurgical knowledge in a role that requires less physical strain.
+**Aging Workforce Retention.** For experienced workers whose physical capabilities are declining but whose knowledge is invaluable, the tool identifies lower-physical-demand roles within short cognitive distance. A veteran welder with a shoulder injury might transition to Inspectors, Testers, Sorters, Samplers, and Weighers (51-9061) at a distance of 9.34, preserving their metallurgical knowledge in a role that requires less physical strain.
 
 
 ## Setup
@@ -262,33 +262,33 @@ Download `Abilities.xlsx` and `Skills.xlsx` from [O\*NET Database](https://www.o
 python3 skill_distance_final.py
 ```
 
-The script produces two files in the `output_figures/` directory: a static cognitive profile map (`fig1_cti_map.png`) and the interactive HTML tool (`skill_explorer.html`). The HTML file is self-contained with no external dependencies and can be deployed directly to GitHub Pages or opened locally in any browser.
+The script produces two files in the `output_figures/` directory: a static cognitive profile map (`fig1_cti_map.png`) and the interactive HTML tool (`skill_explorer.html`, published here as `index.html`). The HTML file is self-contained with no external dependencies and can be deployed directly to GitHub Pages or opened locally in any browser.
 
 
 ## Limitations 
 ### 1. Gf/Gc Mapping Is an Approximation, Not a CHC Factor Score
-The Gf and Gc groupings used in this project are **approximate proxies** constructed from O\*NET's 52 Ability items, not direct CHC factor scores derived from psychometric test batteries (e.g., WJ-IV, WAIS-IV). Of the 11 abilities assigned to Gf, five belong to **adjacent CHC broad abilities** rather than Gf proper:
+The Gf and Gc groupings used in this project are **approximate proxies** constructed from O\*NET Ability items, not direct CHC factor scores derived from psychometric test batteries (e.g., WJ-IV, WAIS-IV). Of the 11 abilities assigned to Gf, five belong to **adjacent CHC broad abilities** rather than Gf proper:
 
 | Ability | CHC Proper Classification | Why I Included It in Gf |
 |---|---|---|
 | Visualization | **Gv** (Visual Processing) | In manufacturing, mental rotation of parts/assemblies functions as novel problem-solving; age-decline trajectory parallels Gf |
 | Spatial Orientation | **Gv** (Visual Processing) | Crane operation, machine layout navigation require on-the-spot spatial reasoning under novel conditions |
-| Memorization | **Gwm** (Working Memory) | Encoding new procedures is a Gf-adjacent capacity that declines with age |
+| Memorization | **Gl** (Learning Efficiency: associative and meaningful memory) | Encoding new procedures is a Gf-adjacent capacity that declines with age |
 | Fluency of Ideas | **Gr** (Retrieval Fluency) | Rapid idea generation for troubleshooting draws on Gf-like processing speed |
 | Originality | **Gr** (Retrieval Fluency) | Novel solution generation in maintenance contexts involves creative reasoning |
 
-These were included because their **occupational aging trajectories** resemble Gf decline more than their CHC-proper broad ability, but this broadened definition should be noted. A strict CHC Gf set would contain only 6 abilities (Inductive Reasoning, Deductive Reasoning, Category Flexibility, Flexibility of Closure, Speed of Closure, Perceptual Speed).
+These were included because I judged that, in manufacturing work, they function more like Gf than like their CHC-proper broad ability. This is a judgment, not a tested result, and the broadened definition should be noted. The remaining six are not all Gf proper either. In the CHC definitions, Flexibility of Closure and Speed of Closure are Gv narrow abilities and Perceptual Speed is Gs; only Inductive Reasoning (Induction) and Deductive Reasoning (General Sequential Reasoning) map directly to Gf, and Category Flexibility has no direct CHC counterpart. Mathematical Reasoning, which corresponds to the Gf narrow ability Quantitative Reasoning, is grouped under Other Cognitive here.
 
-Similarly, the 6 Gc abilities primarily capture **verbal-communicative facets** of crystallized intelligence. O\*NET does not include direct measures of general knowledge depth (K0 — a core Gc narrow ability in CHC), because O\*NET measures that construct separately in its Knowledge section. The CTI therefore reflects a language-and-communication tilt rather than a full Gc profile.
+Similarly, the 6 Gc abilities primarily capture **verbal-communicative facets** of crystallized intelligence. In the CHC definitions, Written Comprehension and Written Expression sit closer to Grw (reading and writing), and Problem Sensitivity and Information Ordering have no direct CHC Gc counterpart. O\*NET does not include direct measures of general knowledge depth (K0 — a core Gc narrow ability in CHC), because O\*NET measures that construct separately in its Knowledge section. The CTI therefore reflects a language-and-communication tilt rather than a full Gc profile.
 
 The 11-vs-6 asymmetry may also introduce a **statistical bias**: Gf\_mean (averaged over 11 items) will have lower variance than Gc\_mean (averaged over 6 items), potentially producing noisier CTI values in the Gc direction.
 
-**Sensitivity analysis completed (`fig_sensitivity.png`):** CTI rankings were compared across three Gf/Gc definitions (Broad 11/6, Intermediate 8/6, Strict 6/4). Spearman rank correlations: Broad vs Intermediate ρ=0.949, Broad vs Strict ρ=0.888, Intermediate vs Strict ρ=0.962. The Gc-dependent top-10 showed 6/10 overlap between Broad and Strict definitions; the Gf-dependent top-10 showed 3/10 overlap. **Conclusion: Gc-side rankings are robust to classification choice; Gf-side rankings are sensitive to whether Visualization and Memorization are included.** The current broadened definition is defensible for manufacturing contexts but should be noted as an upper-bound Gf estimate.
+**Sensitivity analysis completed (`fig_sensitivity.png`):** CTI rankings were compared across three Gf/Gc definitions (Broad 11/6, Intermediate 8/6, Strict 6/4). Spearman rank correlations: Broad vs Intermediate ρ=0.949, Broad vs Strict ρ=0.888, Intermediate vs Strict ρ=0.962. The "Strict" set is the 6 Gf abilities listed above, which is still broader than CHC Gf proper. The Gc-dependent top-10 showed 6/10 overlap between Broad and Strict definitions; the Gf-dependent top-10 showed 3/10 overlap. **Conclusion: Gc-side rankings are robust to classification choice; Gf-side rankings are sensitive to whether Visualization and Memorization are included.** The current broadened definition is defensible for manufacturing contexts but should be noted as an upper-bound Gf estimate.
 
 ![CTI Sensitivity](fig_sensitivity.png)
 ### 2. Skills Weighting — Resolved with 2D Weighting System
 
-An earlier version of this tool assigned a uniform 1.0x weight to all 35 Skills, creating an internal inconsistency: a gap in "Deductive Reasoning" (Ability, weighted 1.5x) was penalized nearly twice as much as a gap in "Critical Thinking" (Skill, weighted 1.0x), despite both measuring essentially the same Gf-aligned cognitive construct.
+An earlier version of this tool assigned a uniform 1.0x weight to all 35 Skills, creating an internal inconsistency: a gap in "Deductive Reasoning" (Ability, weighted 1.5x) was penalized 1.5 times as much as a gap in "Critical Thinking" (Skill, weighted 1.0x), despite both measuring essentially the same Gf-aligned cognitive construct.
 
 This has been resolved by introducing the **2D weighting system** described above, which crosses CHC cognitive alignment with trainability tier. The 16 Skills with non-default weights are:
 
@@ -305,16 +305,16 @@ This has been resolved by introducing the **2D weighting system** described abov
 The distance model measures cognitive and physical ability transfer costs, not total retraining costs. Two roles can be "close" in ability space but require different certifications, licenses, or domain-specific training that the distance number does not capture. A Machinist and an Electrician might have similar ability profiles but completely different licensing requirements (e.g., state journeyman electrician license). The tool should be used as a starting point for conversation, not as the final decision.
 
 ### 4. Weights Are Theory-Driven, Not Empirically Calibrated
-The CHC-based weights (Gf Ability=1.5x, Gc Ability=0.8x, Physical=1.2x, Sensory=1.1x, Gf-like Skill=1.2x, Gc-like Skill=0.9x) are grounded in the cognitive aging literature but have not been empirically calibrated with actual cross-training outcome data from manufacturing plants. The specific multipliers (why 1.5 and not 1.3 or 1.7?) are informed judgments, not regression coefficients derived from observed data.
+The CHC-based weights (Gf Ability=1.5x, Gc Ability=0.8x, Physical=1.2x, Sensory=1.1x, Gf-like Skill=1.2x, Gc-like Skill=0.9x) are informed by the cognitive aging literature but have not been calibrated with actual cross-training outcome data from manufacturing plants. A test against observed CPS job moves found that they predict moves no better than equal weights ([Skill-Distance-Mobility-Validation](https://github.com/yechansota/Skill-Distance-Mobility-Validation)). The specific multipliers (why 1.5 and not 1.3 or 1.7?) are informed judgments, not regression coefficients derived from observed data.
 
 ### 5. CTI — External Validation Results
-CTI was tested against BLS Current Population Survey data (Table 11b, 2024) for 82 matched manufacturing occupations. The initial hypothesis was that Gc-dependent jobs (positive CTI) would retain older workers longer, producing a positive correlation between CTI and % workers aged 55+.
+CTI was tested against BLS Current Population Survey data (Table 11b, 2025 annual averages; BLS notes these are 11-month averages that exclude October 2025) for 83 matched manufacturing occupations (82 with a reported 55+ share; 54 with a reported median age). The initial hypothesis was that Gc-dependent jobs (positive CTI) would retain older workers longer, producing a positive correlation between CTI and % workers aged 55+.
 
-The results showed a **significant negative correlation** (Pearson r=-0.309, p=0.005), contrary to the hypothesis. CTI vs median age showed no significant relationship (r=-0.059, p=0.67).
+The results showed a **significant negative correlation** (Pearson r=-0.309, p=0.005, n=82), contrary to the hypothesis. CTI vs median age showed no significant relationship (r=-0.059, p=0.67, n=54).
 
-**Interpretation:** Workforce age structure is driven primarily by **labor market entry pathways and occupational tenure patterns**, not by cognitive aging vulnerability alone. High-CTI roles in manufacturing (HR specialists, production planners, accountants) attract younger college-educated entrants with high turnover, while lower-CTI skilled trades (machinists, welders, millwrights) retain workers for decades through apprenticeship systems and limited lateral mobility.
+**Interpretation (a hypothesis, not tested here):** Workforce age structure may be driven more by **labor market entry pathways and occupational tenure patterns** than by cognitive aging vulnerability. High-CTI roles in manufacturing (HR specialists, production planners, accountants) attract younger college-educated entrants with high turnover, while lower-CTI skilled trades (machinists, welders, millwrights) retain workers for decades through apprenticeship systems and limited lateral mobility.
 
-This finding does not invalidate CTI — it clarifies its proper scope. **CTI measures cognitive aging risk at the individual level** (what cognitive capacities will decline as this specific worker ages in this role), **not aggregate age composition** (how old the current workforce happens to be). A machinist role may have many older workers because of long tenure, but its moderate CTI correctly indicates that those workers face gradual Gf decline — they stay not because the job is age-friendly, but because switching costs are high. Conversely, a production planner role may have younger workers despite high CTI, but when those workers do age, their accumulated scheduling knowledge (Gc) will be the hardest asset to replace.
+This finding does not invalidate CTI — it clarifies its proper scope. **CTI is intended to describe the cognitive demands of a role** (which demands lean on capacities that tend to change with age), **not aggregate age composition** (how old the current workforce happens to be). A machinist role may have many older workers because of long tenure, but its lower CTI suggests that the role leans more on capacities that tend to decline with age — they stay not because the job is age-friendly, but because switching costs are high. Conversely, a production planner role may have younger workers despite high CTI, but when those workers do age, their accumulated scheduling knowledge (Gc) will be the hardest asset to replace.
 
 ![CTI Validation](fig_cti_validation.png)
 
@@ -332,11 +332,16 @@ Skill-Distance-Explorer/
 ├── README.md                    ← This file
 ├── skill_distance_final.py      ← Main analysis code (generates CTI map + interactive tool)
 ├── cti_validation.py            ← CTI external validation + sensitivity analysis
-└── examples/
-    ├── company_position_template.csv
-    └── README_examples.md
+├── Abilities.xlsx               ← O*NET Abilities (CC BY 4.0)
+├── Skills.xlsx                  ← O*NET Skills (CC BY 4.0)
+├── cpsaat11b.xlsx               ← BLS CPS Table 11b (2025 annual averages)
+├── fig1_cti_map.png
+├── fig_cti_validation.png
+├── fig_sensitivity.png
+├── CITATION.cff
+└── LICENSE                      ← MIT (code only)
 ```
 
 ---
 
-Yechan Kim — Georgia Institute of Technology, M.S. Analytics (2026)
+Yechan Kim — Georgia Institute of Technology, M.S. Analytics (expected 2027)
