@@ -13,7 +13,7 @@ To solve this, I developed a data-driven framework that measures "skill gaps" be
 ![CTI Profile Map](fig1_cti_map.png)
 ## The Theoretical Foundation: CHC Theory
 
-The distance calculations in this tool are grounded in the **Cattell-Horn-Carroll (CHC) model** of human intelligence, the most widely validated framework in psychometric research ([Schneider & McGrew, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC9959556/)). CHC theory distinguishes between two broad categories of cognitive ability:
+The distance calculations in this tool are grounded in the **Cattell-Horn-Carroll (CHC) model** of human intelligence, the most widely validated framework in psychometric research ([Schneider & McGrew, 2018](https://www.guilford.com/books/Contemporary-Intellectual-Assessment/Flanagan-McDonough/9781462535781/contents)). CHC theory distinguishes between two broad categories of cognitive ability:
 
 * **Fluid Intelligence (Gf):** The ability to reason with novel information, recognize patterns, and adapt to new situations. In manufacturing, this is vital for troubleshooting unfamiliar failure modes or learning new CNC programs. **Gf typically peaks in early adulthood and gradually declines with age.**
 * **Crystallized Intelligence (Gc):** Accumulated knowledge, procedural expertise, and judgment built through years of experience. This allows a veteran mechanic to diagnose a failure just by sound. **Gc is preserved—and often grows—throughout a worker's career.**
@@ -86,7 +86,7 @@ O\*NET's dual-scale design reflects the reality that importance and level are in
 
 ## Mapping CHC Theory to O\*NET Abilities
 
-Since O\*NET's 52 Abilities are not pre-labeled, I classified them based on CHC research literature ([McGrew, 2009](http://www.iapsych.com/chcdefs.pdf)).
+Since O\*NET's 52 Abilities are not pre-labeled, I classified them based on CHC research literature ([CHC definitions compiled by McGrew](http://www.iapsych.com/chcdefs.pdf)).
 
 The mapping follows a core principle:
 > **If the ability requires on-the-spot reasoning with novel stimuli, it is Gf; if it draws on accumulated knowledge and practiced procedures, it is Gc.** This classification allows us to quantify the "cognitive tilt" of an occupation and predict how its performance requirements might interact with an aging workforce.
