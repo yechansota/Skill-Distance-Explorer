@@ -256,7 +256,7 @@ This tool was built with four specific use cases in mind, all drawn from my own 
 pip install pandas numpy scipy matplotlib scikit-learn openpyxl networkx
 ```
 
-Download `Abilities.xlsx` and `Skills.xlsx` from [O\*NET Database](https://www.onetcenter.org/database.html) and place them in the same directory as the script.
+Download `Abilities.xlsx` and `Skills.xlsx` from the [O\*NET Database](https://www.onetcenter.org/database.html) (release 30.0; releases 30.1 and 30.2 contain the same Abilities and Skills ratings) and place them in the same directory as the script.
 
 ```
 python3 skill_distance_final.py
@@ -320,7 +320,7 @@ This finding does not invalidate CTI — it clarifies its proper scope. **CTI is
 
 ## Data Attribution
 
-This repository includes `Abilities.xlsx` and `Skills.xlsx` from the [O\*NET Database](https://www.onetcenter.org/database.html) by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. Yechan (Sean) Kim has modified all or some of this information: the ability and skill ratings are combined into weighted occupational distance scores in `skill_distance_final.py` and the interactive tool (`index.html`). USDOL/ETA has not approved, endorsed, or tested these modifications.
+This repository includes `Abilities.xlsx` and `Skills.xlsx` from the [O\*NET Database](https://www.onetcenter.org/database.html) by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. The ratings are from O\*NET 30.0 (August 2025), the latest release that updated the Abilities and Skills data; releases 30.1 and 30.2 left these ratings unchanged. Yechan (Sean) Kim has modified all or some of this information: the ability and skill ratings are combined into weighted occupational distance scores in `skill_distance_final.py` and the interactive tool (`index.html`). USDOL/ETA has not approved, endorsed, or tested these modifications.
 
 The MIT license in this repository covers the code only; the O\*NET data remain under CC BY 4.0.
 
