@@ -230,9 +230,9 @@ Across the 11,175 occupation pairs, distances range from 2.69 to 28.87 (median 1
 
 | Distance | Share of pairs | Observed moves (per 1,000 workers in the origin job) |
 |---|---|---|
-| Below 10 | 33.2% | 0.73 |
-| 10 to 12 | 15.5% | 0.29 |
-| 12 and above | 51.3% | 0.15 |
+| Below 10 | 33.2% | 0.67 |
+| 10 to 12 | 15.5% | 0.34 |
+| 12 and above | 51.3% | 0.12 |
 
 The bands describe how often workers actually make these moves, not how long training takes. No training-time data were used. In the tool, distances of 12 and above are grayed out.
 
